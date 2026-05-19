@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gems Cleaning – Get a Quote</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --dark: #1A1A1A;
+    --surface: #F7F4EE;
+    --card: #FFFFFF;
+    --border: #E2DDD3;
+    --text: #2C2C2C;
+    --muted: #7A7570;
+    --green: #25D366;
+    --radius: 12px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* Header */
+  header {
+    background: var(--dark);
+    padding: 28px 24px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 120px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.18) 0%, transparent 70%);
+  }
+  .gem-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.6rem;
+    letter-spacing: 0.02em;
+  }
+  header p {
+    color: #AAA;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    background: var(--dark);
+    padding: 0 24px 20px;
+  }
+  .steps-row {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  .step-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #444;
+    transition: background 0.3s;
+  }
+  .step-dot.active { background: var(--gold); }
+  .step-dot.done { background: var(--gold-light); }
+  .step-label {
+    text-align: center;
+    color: #888;
+    font-size: 0.75rem;
+    font-weight: 300;
+  }
+  .step-label span { color: var(--gold-light); font-weight: 500; }
+
+  /* Main container */
+  main {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 24px 16px 0;
+  }
+
+  /* Section cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 24px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.35s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--dark);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h2 .ico { font-size: 1rem; }
+
+  /* Type selector */
+  .type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .type-btn {
+    border: 2px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 18px 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .type-btn .t-icon { font-size: 2rem; display: block; margin-bottom: 8px; }
+  .type-btn .t-label { font-weight: 500; font-size: 0.95rem; color: var(--dark); }
+  .type-btn .t-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .type-btn:hover { border-color: var(--gold); }
+  .type-btn.selected {
+    border-color: var(--gold);
+    background: #FBF6E9;
+  }
+
+  /* Form fields */
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--dark);
+    background: var(--surface);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus { border-color: var(--gold); background: #fff; }
+  .field textarea { resize: vertical; min-height: 70px; }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Checkbox row */
+  .check-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: var(--text);
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .check-item input[type=checkbox] { accent-color: var(--gold); width: 15px; height: 15px; }
+  .check-item:has(input:checked) { border-color: var(--gold); background: #FBF6E9; }
+
+  /* Frequency pills */
+  .pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .pill {
+    padding: 7px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 30px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .pill:hover { border-color: var(--gold); }
+  .pill.selected { border-color: var(--gold); background: #FBF6E9; color: var(--dark); font-weight: 500; }
+
+  /* Hidden sections */
+  .section { display: none; }
+  .section.visible { display: block; }
+
+  /* WhatsApp button */
+  .wa-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    text-decoration: none;
+    margin-top: 8px;
+  }
+  .wa-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .wa-btn svg { width: 22px; height: 22px; fill: #fff; }
+
+  .note {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  /* Required asterisk */
+  .req { color: var(--gold); }
+
+  /* Error highlight */
+  .field input.error,
+  .field select.error { border-color: #E05555; }
+  .err-msg { font-size: 0.75rem; color: #E05555; margin-top: 4px; }
+
+  select option[value=""] { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="gem-icon">💎</span>
+  <h1>Gems Cleaning</h1>
+  <p>Tell us about your space — we'll get back to you fast</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="steps-row">
+    <div class="step-dot active" id="dot0"></div>
+    <div class="step-dot" id="dot1"></div>
+    <div class="step-dot" id="dot2"></div>
+  </div>
+  <div class="step-label" id="step-label">Step <span>1</span> of 3 — Choose your clean type</div>
+</div>
+
+<main>
+
+  <!-- STEP 1: Type -->
+  <div class="card section visible" id="step1">
+    <h2><span class="ico">🧹</span> What type of clean do you need?</h2>
+    <div class="type-grid">
+      <button class="type-btn" onclick="selectType('domestic')" id="btn-domestic">
+        <span class="t-icon">🏠</span>
+        <div class="t-label">Domestic</div>
+        <div class="t-sub">Home & residential</div>
+      </button>
+      <button class="type-btn" onclick="selectType('commercial')" id="btn-commercial">
+        <span class="t-icon">🏢</span>
+        <div class="t-label">Commercial</div>
+        <div class="t-sub">Office & business</div>
+      </button>
+      <button class="type-btn" onclick="selectType('endoftenancy')" id="btn-endoftenancy">
+        <span class="t-icon">🔑</span>
+        <div class="t-label">End of Tenancy</div>
+        <div class="t-sub">Deep move-out clean</div>
+      </button>
+      <button class="type-btn" onclick="selectType('onetime')" id="btn-onetime">
+        <span class="t-icon">✨</span>
+        <div class="t-label">One-off Deep Clean</div>
+        <div class="t-sub">Spring or special clean</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Details (shown after type selected) -->
+  <!-- DOMESTIC -->
+  <div class="card section" id="form-domestic">
+    <h2><span class="ico">🏠</span> Domestic Clean Details</h2>
+    <div class="field">
+      <label>Your Name <span class="req">*</span></label>
+      <input type="text" id="d-name" placeholder="e.g. Sarah Johnson">
+    </div>
+    <div class="field">
+      <label>Town / Postcode <span class="req">*</span></label>
+      <input type="text" id="d-location" placeholder="e.g. Blackpool, FY1">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Bedrooms <span class="req">*</span></label>
+        <select id="d-beds">
+          <option value="">Select</option>
+          <option>Studio</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Bathrooms <span class="req">*</span></label>
+        <select id="d-baths">
+          <option value="">Select</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>3+</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Any extras? (tick all that apply)</label>
+      <div class="check-group">
+        <label class="check-item"><input type="checkbox" id="d-oven"> Oven clean</label>
+        <label class="check-item"><input type="checkbox" id="d-fridge"> Fridge clean</label>
+        <label class="check-item"><input type="checkbox" id="d-windows"> Internal windows</label>
+        <label class="check-item"><input type="checkbox" id="d-ironing"> Ironing</label>
+        <label class="check-item"><input type="checkbox" id="d-laundry"> Laundry</label>
+        <label class="check-item"><input type="checkbox" id="d-garage"> Garage / utility</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>How often?</label>
+      <div class="pill-group">
+        <button class="pill" onclick="setPill(this,'d-freq')">Weekly</button>
+        <button class="pill" onclick="setPill(this,'d-freq')">Fortnightly</button>
+        <button class="pill" onclick="setPill(this,'d-freq')">Monthly</button>
+        <button class="pill" onclick="setPill(this,'d-freq')">One-off</button>
+      </div>
+      <input type="hidden" id="d-freq">
+    </div>
+    <div class="field">
+      <label>Preferred days / any notes</label>
+      <textarea id="d-notes" placeholder="e.g. Weekday mornings preferred, have a dog…"></textarea>
+    </div>
+    <button class="wa-btn" onclick="sendToWhatsApp('domestic')">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Send via WhatsApp
+    </button>
+    <p class="note">This opens WhatsApp with your details ready — just tap Send ✓</p>
+  </div>
+
+  <!-- COMMERCIAL -->
+  <div class="card section" id="form-commercial">
+    <h2><span class="ico">🏢</span> Commercial Clean Details</h2>
+    <div class="field">
+      <label>Contact Name <span class="req">*</span></label>
+      <input type="text" id="c-name" placeholder="e.g. James Smith">
+    </div>
+    <div class="field">
+      <label>Business Name</label>
+      <input type="text" id="c-biz" placeholder="e.g. Riverside Dental Practice">
+    </div>
+    <div class="field">
+      <label>Town / Postcode <span class="req">*</span></label>
+      <input type="text" id="c-location" placeholder="e.g. Preston, PR1">
+    </div>
+    <div class="field">
+      <label>Type of premises <span class="req">*</span></label>
+      <select id="c-type">
+        <option value="">Select</option>
+        <option>Office</option>
+        <option>Retail / shop</option>
+        <option>Restaurant / café</option>
+        <option>Medical / dental</option>
+        <option>Warehouse / industrial</option>
+        <option>School / education</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Approx. sq ft / m²</label>
+        <input type="text" id="c-size" placeholder="e.g. 2000 sq ft">
+      </div>
+      <div class="field">
+        <label>No. of floors</label>
+        <select id="c-floors">
+          <option value="">Select</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4+</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>No. of toilets / washrooms</label>
+      <select id="c-toilets">
+        <option value="">Select</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5+</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Access / timing requirements</label>
+      <input type="text" id="c-access" placeholder="e.g. Before 8am, evenings only, weekends">
+    </div>
+    <div class="field">
+      <label>How often?</label>
+      <div class="pill-group">
+        <button class="pill" onclick="setPill(this,'c-freq')">Daily</button>
+        <button class="pill" onclick="setPill(this,'c-freq')">Weekly</button>
+        <button class="pill" onclick="setPill(this,'c-freq')">Fortnightly</button>
+        <button class="pill" onclick="setPill(this,'c-freq')">One-off</button>
+      </div>
+      <input type="hidden" id="c-freq">
+    </div>
+    <div class="field">
+      <label>Any extras or special requirements</label>
+      <textarea id="c-notes" placeholder="e.g. Deep kitchen clean, window cleaning, COVID sanitisation…"></textarea>
+    </div>
+    <button class="wa-btn" onclick="sendToWhatsApp('commercial')">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Send via WhatsApp
+    </button>
+    <p class="note">This opens WhatsApp with your details ready — just tap Send ✓</p>
+  </div>
+
+  <!-- END OF TENANCY -->
+  <div class="card section" id="form-endoftenancy">
+    <h2><span class="ico">🔑</span> End of Tenancy Details</h2>
+    <div class="field">
+      <label>Your Name <span class="req">*</span></label>
+      <input type="text" id="e-name" placeholder="e.g. Mark Thompson">
+    </div>
+    <div class="field">
+      <label>Property Address / Postcode <span class="req">*</span></label>
+      <input type="text" id="e-location" placeholder="e.g. 14 Park Lane, Blackpool FY3 8XY">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Bedrooms <span class="req">*</span></label>
+        <select id="e-beds">
+          <option value="">Select</option>
+          <option>Studio</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Bathrooms <span class="req">*</span></label>
+        <select id="e-baths">
+          <option value="">Select</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3+</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Any extras? (tick all that apply)</label>
+      <div class="check-group">
+        <label class="check-item"><input type="checkbox" id="e-oven"> Oven clean</label>
+        <label class="check-item"><input type="checkbox" id="e-carpets"> Carpet clean</label>
+        <label class="check-item"><input type="checkbox" id="e-windows"> Window clean</label>
+        <label class="check-item"><input type="checkbox" id="e-garden"> Garden / outdoor</label>
+        <label class="check-item"><input type="checkbox" id="e-furnished"> Furnished</label>
+        <label class="check-item"><input type="checkbox" id="e-garage"> Garage</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Move-out date</label>
+      <input type="date" id="e-date">
+    </div>
+    <div class="field">
+      <label>Any notes</label>
+      <textarea id="e-notes" placeholder="e.g. Landlord inspection booked, property has been vacant for…"></textarea>
+    </div>
+    <button class="wa-btn" onclick="sendToWhatsApp('endoftenancy')">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Send via WhatsApp
+    </button>
+    <p class="note">This opens WhatsApp with your details ready — just tap Send ✓</p>
+  </div>
+
+  <!-- ONE-OFF DEEP CLEAN -->
+  <div class="card section" id="form-onetime">
+    <h2><span class="ico">✨</span> One-Off Deep Clean Details</h2>
+    <div class="field">
+      <label>Your Name <span class="req">*</span></label>
+      <input type="text" id="o-name" placeholder="e.g. Claire Davies">
+    </div>
+    <div class="field">
+      <label>Town / Postcode <span class="req">*</span></label>
+      <input type="text" id="o-location" placeholder="e.g. Lytham, FY8">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Bedrooms</label>
+        <select id="o-beds">
+          <option value="">Select</option>
+          <option>Studio</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Bathrooms</label>
+        <select id="o-baths">
+          <option value="">Select</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3+</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>What areas need focus? (tick all)</label>
+      <div class="check-group">
+        <label class="check-item"><input type="checkbox" id="o-kitchen"> Kitchen</label>
+        <label class="check-item"><input type="checkbox" id="o-bathrooms"> Bathrooms</label>
+        <label class="check-item"><input type="checkbox" id="o-oven"> Oven</label>
+        <label class="check-item"><input type="checkbox" id="o-carpets"> Carpets</label>
+        <label class="check-item"><input type="checkbox" id="o-windows"> Windows</label>
+        <label class="check-item"><input type="checkbox" id="o-whole"> Whole property</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Preferred date</label>
+      <input type="date" id="o-date">
+    </div>
+    <div class="field">
+      <label>Reason / any notes</label>
+      <textarea id="o-notes" placeholder="e.g. Post-party, before guests arrive, after building work…"></textarea>
+    </div>
+    <button class="wa-btn" onclick="sendToWhatsApp('onetime')">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Send via WhatsApp
+    </button>
+    <p class="note">This opens WhatsApp with your details ready — just tap Send ✓</p>
+  </div>
+
+</main>
+
+<script>
+  // ⚠️ REPLACE with your actual WhatsApp number (international format, no + or spaces)
+  const WA_NUMBER = '447747897431';
+
+  let currentType = null;
+
+  const stepLabels = ['Choose your clean type', 'Fill in your details', 'Send to WhatsApp'];
+
+  function updateProgress(step) {
+    for (let i = 0; i < 3; i++) {
+      const dot = document.getElementById('dot' + i);
+      dot.className = 'step-dot' + (i < step ? ' done' : i === step ? ' active' : '');
+    }
+    document.getElementById('step-label').innerHTML =
+      `Step <span>${step + 1}</span> of 3 — ${stepLabels[step]}`;
+  }
+
+  function selectType(type) {
+    currentType = type;
+    ['domestic','commercial','endoftenancy','onetime'].forEach(t => {
+      document.getElementById('btn-' + t).classList.toggle('selected', t === type);
+      document.getElementById('form-' + t).classList.toggle('visible', t === type);
+    });
+    updateProgress(1);
+    setTimeout(() => {
+      document.getElementById('form-' + type).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  }
+
+  function setPill(el, id) {
+    el.closest('.pill-group').querySelectorAll('.pill').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById(id).value = el.textContent;
+  }
+
+  function getChecked(ids) {
+    return ids.filter(id => document.getElementById(id)?.checked)
+              .map(id => document.getElementById(id).parentElement.textContent.trim());
+  }
+
+  function val(id) { return (document.getElementById(id)?.value || '').trim(); }
+
+  function buildMessage(type) {
+    let lines = ['💎 *Gems Cleaning – Quote Request*', ''];
+
+    if (type === 'domestic') {
+      lines.push('*Type:* Domestic Clean');
+      lines.push(`*Name:* ${val('d-name')}`);
+      lines.push(`*Location:* ${val('d-location')}`);
+      lines.push(`*Bedrooms:* ${val('d-beds')} | *Bathrooms:* ${val('d-baths')}`);
+      const extras = getChecked(['d-oven','d-fridge','d-windows','d-ironing','d-laundry','d-garage']);
+      if (extras.length) lines.push(`*Extras:* ${extras.join(', ')}`);
+      if (val('d-freq')) lines.push(`*Frequency:* ${val('d-freq')}`);
+      if (val('d-notes')) lines.push(`*Notes:* ${val('d-notes')}`);
+    }
+
+    if (type === 'commercial') {
+      lines.push('*Type:* Commercial Clean');
+      lines.push(`*Name:* ${val('c-name')}`);
+      if (val('c-biz')) lines.push(`*Business:* ${val('c-biz')}`);
+      lines.push(`*Location:* ${val('c-location')}`);
+      lines.push(`*Premises:* ${val('c-type')}`);
+      if (val('c-size')) lines.push(`*Size:* ${val('c-size')}`);
+      if (val('c-floors')) lines.push(`*Floors:* ${val('c-floors')}`);
+      if (val('c-toilets')) lines.push(`*Washrooms:* ${val('c-toilets')}`);
+      if (val('c-access')) lines.push(`*Access:* ${val('c-access')}`);
+      if (val('c-freq')) lines.push(`*Frequency:* ${val('c-freq')}`);
+      if (val('c-notes')) lines.push(`*Notes:* ${val('c-notes')}`);
+    }
+
+    if (type === 'endoftenancy') {
+      lines.push('*Type:* End of Tenancy Clean');
+      lines.push(`*Name:* ${val('e-name')}`);
+      lines.push(`*Address:* ${val('e-location')}`);
+      lines.push(`*Bedrooms:* ${val('e-beds')} | *Bathrooms:* ${val('e-baths')}`);
+      const extras = getChecked(['e-oven','e-carpets','e-windows','e-garden','e-furnished','e-garage']);
+      if (extras.length) lines.push(`*Extras:* ${extras.join(', ')}`);
+      if (val('e-date')) lines.push(`*Move-out date:* ${val('e-date')}`);
+      if (val('e-notes')) lines.push(`*Notes:* ${val('e-notes')}`);
+    }
+
+    if (type === 'onetime') {
+      lines.push('*Type:* One-Off Deep Clean');
+      lines.push(`*Name:* ${val('o-name')}`);
+      lines.push(`*Location:* ${val('o-location')}`);
+      if (val('o-beds')) lines.push(`*Bedrooms:* ${val('o-beds')}`);
+      if (val('o-baths')) lines.push(`*Bathrooms:* ${val('o-baths')}`);
+      const focus = getChecked(['o-kitchen','o-bathrooms','o-oven','o-carpets','o-windows','o-whole']);
+      if (focus.length) lines.push(`*Focus areas:* ${focus.join(', ')}`);
+      if (val('o-date')) lines.push(`*Preferred date:* ${val('o-date')}`);
+      if (val('o-notes')) lines.push(`*Notes:* ${val('o-notes')}`);
+    }
+
+    lines.push('');
+    lines.push('Please could you provide a quote? Thank you! 😊');
+    return lines.join('\n');
+  }
+
+  function validate(type) {
+    const required = {
+      domestic: ['d-name','d-location','d-beds','d-baths'],
+      commercial: ['c-name','c-location','c-type'],
+      endoftenancy: ['e-name','e-location','e-beds','e-baths'],
+      onetime: ['o-name','o-location'],
+    };
+    let valid = true;
+    (required[type] || []).forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!el.value.trim()) {
+        el.classList.add('error');
+        valid = false;
+        el.addEventListener('input', () => el.classList.remove('error'), { once: true });
+      }
+    });
+    return valid;
+  }
+
+  function sendToWhatsApp(type) {
+    if (!validate(type)) {
+      alert('Please fill in the required fields (marked with ✦)');
+      return;
+    }
+    updateProgress(2);
+    const msg = buildMessage(type);
+    const encoded = encodeURIComponent(msg);
+    const url = `https://wa.me/${WA_NUMBER}?text=${encoded}`;
+    window.open(url, '_blank');
+  }
+</script>
+</body>
+</html>
